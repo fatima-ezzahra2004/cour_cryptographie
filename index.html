@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cours – Cryptographie | Partie 1</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+<link rel="stylesheet" href="style.css">
+  </head>
+
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-6xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+
+      <div id="slides" class="flex-grow">
+
+        <!-- SLIDE 1 : TITRE -->
+        <div class="slide active bg-gradient-to-br from-indigo-600 to-blue-500 text-white text-center">
+          <i class="fa-solid fa-lock text-7xl mb-6"></i>
+          <h1 class="text-5xl font-extrabold mb-4">Cryptographie</h1>
+          <p class="text-2xl mb-6">Introduction générale et définitions</p>
+          <span class="bg-white/20 px-6 py-2 rounded-full text-lg">
+            Fatima Ezzahra Chibane
+          </span>
+        </div>
+
+        <!-- SLIDE 2 : POURQUOI -->
+        <div class="slide">
+          <h2 class="text-4xl font-bold text-center mb-10">
+            Pourquoi la cryptographie ?
+          </h2>
+
+          <div class="grid grid-cols-3 gap-6">
+            <div class="bg-white shadow rounded-xl p-6 text-center">
+              <i class="fa-solid fa-envelope text-4xl text-blue-500 mb-4"></i>
+              <h3 class="text-xl font-semibold">Messages</h3>
+              <p class="text-gray-600">Email, SMS, WhatsApp</p>
+            </div>
+
+            <div class="bg-white shadow rounded-xl p-6 text-center">
+              <i class="fa-solid fa-key text-4xl text-green-500 mb-4"></i>
+              <h3 class="text-xl font-semibold">Mots de passe</h3>
+              <p class="text-gray-600">Comptes personnels</p>
+            </div>
+
+            <div class="bg-white shadow rounded-xl p-6 text-center">
+              <i class="fa-solid fa-user-shield text-4xl text-purple-500 mb-4"></i>
+              <h3 class="text-xl font-semibold">Données privées</h3>
+              <p class="text-gray-600">Photos, infos sensibles</p>
+            </div>
+          </div>
+
+          <p class="text-center text-red-600 text-xl font-semibold mt-8">
+            Sans protection, ces informations peuvent être volées.
+          </p>
+        </div>
+
+        <!-- SLIDE 3 : CRYPTOLOGIE -->
+        <div class="slide">
+          <h2 class="text-4xl font-bold mb-6">Cryptologie</h2>
+
+          <div class="grid grid-cols-2 gap-8 items-center">
+            <div>
+              <p class="text-xl mb-4">
+                La <b>cryptologie</b> est une science mathématique fournissant
+                les outils nécessaires pour renforcer la sécurité des systèmes numériques.
+              </p>
+              <p class="text-xl">
+                Elle comporte <b>deux branches principales</b>.
+              </p>
+            </div>
+
+            <img
+              src="cryptologie.jpg"
+              alt="Schéma de la cryptologie"
+              class="rounded-xl shadow-lg"
+            />
+          </div>
+        </div>
+
+        <!-- SLIDE 4 : BRANCHES -->
+        <div class="slide">
+          <h2 class="text-4xl font-bold text-center mb-10">
+            Les deux branches de la cryptologie
+          </h2>
+
+          <div class="grid grid-cols-2 gap-8">
+            <div class="bg-green-50 border-l-8 border-green-500 p-6 rounded-xl">
+              <h3 class="text-2xl font-bold mb-2">Cryptographie</h3>
+              <p class="text-xl">
+                Méthodes permettant d’envoyer des données
+                de manière <b>confidentielle</b>.
+              </p>
+              <pre>Bonjour → Xy12#@!</pre>
+            </div>
+
+            <div class="bg-red-50 border-l-8 border-red-500 p-6 rounded-xl">
+              <h3 class="text-2xl font-bold mb-2">Cryptanalyse</h3>
+              <p class="text-xl">
+                Techniques visant à déchiffrer un message
+                <b>sans connaître la clé</b>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 5 : CAIN -->
+        <div class="slide">
+          <h2 class="text-4xl font-bold mb-8">Modèle CAIN</h2>
+
+          <p class="text-xl mb-6">
+            CAIN signifie :
+            <b>Confidentialité – Authentification – Intégrité – Non-répudiation</b>
+          </p>
+
+          <div class="grid grid-cols-2 gap-6 text-xl">
+            <div class="flex gap-4 bg-gray-50 p-4 rounded-xl shadow">
+              <i class="fa-solid fa-lock text-indigo-600 text-3xl"></i>
+              <div>
+                <b>Confidentialité</b><br />
+                Accès réservé aux utilisateurs autorisés.
+              </div>
+            </div>
+
+            <div class="flex gap-4 bg-gray-50 p-4 rounded-xl shadow">
+              <i class="fa-solid fa-user-check text-green-600 text-3xl"></i>
+              <div>
+                <b>Authentification</b><br />
+                Vérifier l’identité d’un utilisateur.
+              </div>
+            </div>
+
+            <div class="flex gap-4 bg-gray-50 p-4 rounded-xl shadow">
+              <i class="fa-solid fa-shield-halved text-blue-600 text-3xl"></i>
+              <div>
+                <b>Intégrité</b><br />
+                Garantir l’absence de modification.
+              </div>
+            </div>
+
+            <div class="flex gap-4 bg-gray-50 p-4 rounded-xl shadow">
+              <i class="fa-solid fa-file-signature text-purple-600 text-3xl"></i>
+              <div>
+                <b>Non-répudiation</b><br />
+                Empêcher de nier une action.
+              </div>
+            </div>
+          </div>
+        </div>
+  <!-- SLIDE 7 : STÉGANOGRAPHIE -->
+        <div class="slide">
+          <h2 class="text-4xl font-bold mb-6">Stéganographie</h2>
+
+          <div class="grid grid-cols-2 gap-8 items-center">
+            <div>
+              <p class="text-xl mb-4">
+                Technique consistant à <b>cacher une information</b>
+                dans un autre support (image, vidéo, texte).
+              </p>
+            </div>
+
+            <img
+              src="steganographie.PNG"
+              alt="Exemple de stéganographie"
+              class="rounded-xl shadow-lg"
+            />
+          </div>
+        </div>
+
+        <!-- SLIDE 8 : APPLICATIONS -->
+        <div class="slide">
+          <h2 class="text-4xl font-bold mb-8">
+            Quelques applications de la cryptographie
+          </h2>
+
+          <ul class="space-y-6 text-xl">
+            <li class="flex gap-4">
+              <i class="fa-solid fa-globe text-indigo-600 text-2xl"></i>
+              <span><b>Internet</b> : confidentialité et authentification</span>
+            </li>
+
+            <li class="flex gap-4">
+              <i class="fa-solid fa-file-signature text-green-600 text-2xl"></i>
+              <span><b>Signature électronique</b></span>
+            </li>
+
+            <li class="flex gap-4">
+              <i class="fa-solid fa-check-to-slot text-blue-600 text-2xl"></i>
+              <span><b>Vote électronique</b></span>
+            </li>
+
+            <li class="flex gap-4">
+              <i class="fa-solid fa-credit-card text-purple-600 text-2xl"></i>
+              <span><b>Paiement par carte bancaire</b></span>
+            </li>
+
+            <li class="flex gap-4">
+              <i class="fa-solid fa-wallet text-orange-600 text-2xl"></i>
+              <span><b>Porte-monnaie électronique</b></span>
+            </li>
+          </ul>
+        </div>
+
+      <!-- SLIDE 6 : CRYPTOSYSTÈME -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-8">Cryptosystème</h2>
+
+  <p class="text-xl mb-6">
+    Un <b>cryptosystème</b> est un ensemble de règles et de mécanismes
+    permettant de <b>protéger une information</b> en la rendant
+    lisible uniquement par les personnes autorisées.
+  </p>
+
+  <div class="grid grid-cols-2 gap-6 text-xl">
+
+    <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl shadow">
+      <i class="fa-solid fa-key text-indigo-600 text-2xl"></i>
+      <span><b>Espace des clés</b> : ensemble des clés possibles</span>
+    </div>
+
+    <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl shadow">
+      <i class="fa-solid fa-file-lines text-green-600 text-2xl"></i>
+      <span><b>Textes</b> : messages clairs et messages chiffrés</span>
+    </div>
+
+    <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl shadow">
+      <i class="fa-solid fa-gears text-blue-600 text-2xl"></i>
+      <span><b>Algorithme</b> : méthode de chiffrement et déchiffrement</span>
+    </div>
+
+    <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-xl shadow">
+      <i class="fa-solid fa-sliders text-purple-600 text-2xl"></i>
+      <span><b>Paramètres</b> : clé secrète et données nécessaires</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- SLIDE : SCHÉMA DU CRYPTOSYSTÈME -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Fonctionnement d’un cryptosystème
+  </h2>
+
+  <p class="text-xl mb-6">
+    Le schéma suivant illustre les étapes du chiffrement et du déchiffrement
+    d’un message sur un canal de communication non sécurisé.
+  </p>
+
+  <div class="flex justify-center">
+    <img
+      src="cryptosysteme-schema.png"
+      alt="Schéma du fonctionnement d’un cryptosystème"
+      class="rounded-xl shadow-lg max-w-4xl"
+    />
+  </div>
+
+  <p class="text-lg text-gray-600 mt-6 text-center">
+     Le message chiffré peut circuler sur un canal non sécurisé
+    sans révéler le contenu.
+  </p>
+</div>
+<!-- SLIDE : CRYPTOSYSTÈMES À CLÉ SYMÉTRIQUE -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Cryptosystèmes à clé symétrique
+  </h2>
+
+  <div class="grid grid-cols-2 gap-10 items-center">
+
+    <!-- TEXTE -->
+    <div>
+      <p class="text-xl mb-4">
+        Un <b>cryptosystème à clé symétrique</b> est un système dans lequel
+        <b>la même clé secrète</b> est utilisée pour le chiffrement et le
+        déchiffrement du message.
+      </p>
+
+      <p class="text-xl mb-4">
+         La clé est partagée entre l’émetteur et le récepteur.
+      </p>
+
+      <p class="text-xl">
+         On a donc : <b>K = K</b>
+      </p>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="flex justify-center">
+      <img
+        src="cryptosysteme-symetrique.png"
+        alt="Schéma d’un cryptosystème à clé symétrique"
+        class="rounded-xl shadow-lg max-w-full"
+      />
+    </div>
+
+  </div>
+</div>
+
+<!-- SLIDE : AVANTAGES & INCONVÉNIENTS DES CRYPTOSYSTÈMES SYMÉTRIQUES -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-8">
+    Cryptosystèmes à clé symétrique
+  </h2>
+
+  <div class="grid grid-cols-2 gap-10 text-xl">
+
+    <!-- AVANTAGES -->
+    <div>
+      <h3 class="text-2xl font-semibold mb-4 text-green-600">
+        +++ Avantages
+      </h3>
+
+      <ul class="space-y-4">
+        <li class="flex gap-4">
+          <i class="fa-solid fa-bolt text-green-600 text-2xl"></i>
+          <span>Chiffrement et déchiffrement <b>rapides</b></span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-user-lock text-blue-600 text-2xl"></i>
+          <span>Confidentialité locale (protection de fichiers)</span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-building-columns text-purple-600 text-2xl"></i>
+          <span>Large champ d’application (banques, télécoms)</span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-key text-indigo-600 text-2xl"></i>
+          <span>Clé de taille raisonnable (40 à 256 bits)</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- INCONVÉNIENTS -->
+    <div>
+      <h3 class="text-2xl font-semibold mb-4 text-red-600">
+        --- Inconvénients
+      </h3>
+
+      <ul class="space-y-4">
+        <li class="flex gap-4">
+          <i class="fa-solid fa-triangle-exclamation text-red-600 text-2xl"></i>
+          <span>
+            Si la clé est compromise, la sécurité est totalement perdue
+          </span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-network-wired text-red-600 text-2xl"></i>
+          <span>
+            Problème de distribution des clés dans un réseau
+          </span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-calculator text-red-600 text-2xl"></i>
+          <span>
+            Nombre de clés nécessaires :
+            <br />
+            <b class="text-lg">
+              N(N − 1) / 2
+            </b>
+          </span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-shield-halved text-red-600 text-2xl"></i>
+          <span>
+            Nécessité d’un canal sécurisé pour échanger la clé
+          </span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- SLIDE : OUTILS & EXEMPLES DES CRYPTOSYSTÈMES SYMÉTRIQUES -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-8">
+    Outils et exemples des cryptosystèmes symétriques
+  </h2>
+
+  <div class="grid grid-cols-2 gap-10 text-xl">
+
+    <!-- OUTILS -->
+    <div>
+      <h3 class="text-2xl font-semibold mb-4 text-indigo-600">
+        Outils utilisés
+      </h3>
+
+      <ul class="list-disc pl-6 space-y-3">
+        <li>Substitution</li>
+        <li>Transposition</li>
+        <li>OU exclusif (XOR)</li>
+        <li>Décalage logique</li>
+        <li>Combinaison de plusieurs techniques</li>
+      </ul>
+    </div>
+
+    <!-- EXEMPLES -->
+    <div>
+      <h3 class="text-2xl font-semibold mb-4 text-green-600">
+        Exemples de réalisation
+      </h3>
+
+      <ul class="space-y-4">
+        <li class="flex gap-4">
+          <i class="fa-solid fa-lock text-indigo-600 text-2xl"></i>
+          <span><b>DES</b> (Data Encryption Standard)</span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-lock text-indigo-600 text-2xl"></i>
+          <span><b>3DES</b> (Triple DES)</span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-star text-yellow-500 text-2xl"></i>
+          <span><b>AES</b> (Advanced Encryption Standard)</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- SLIDE : CRYPTOSYSTÈME À CLÉ ASYMÉTRIQUE -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Cryptosystème à clé asymétrique
+  </h2>
+
+  <div class="grid grid-cols-2 gap-10 items-center">
+
+    <!-- TEXTE -->
+    <div>
+      <p class="text-xl mb-4">
+        Les <b>cryptosystèmes asymétriques</b> ont été introduits en <b>1976</b>
+        par <b>Diffie et Hellman</b>.
+      </p>
+
+      <p class="text-xl mb-4">
+        Contrairement aux systèmes symétriques, ce type de cryptosystème
+        repose sur <b>deux clés différentes</b>.
+      </p>
+
+      <ul class="list-disc pl-6 space-y-3 text-xl">
+        <li>
+          <b>Clé publique (Kp)</b> : utilisée pour le chiffrement, peut être diffusée
+        </li>
+        <li>
+          <b>Clé privée (Kpr)</b> : utilisée pour le déchiffrement, doit rester secrète
+        </li>
+      </ul>
+
+      <p class="text-xl mt-4">
+         On a donc : <b>Kp ≠ Kpr</b>
+      </p>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="flex justify-center">
+      <img
+        src="cryptosysteme-asymetrique.png"
+        alt="Schéma d’un cryptosystème à clé asymétrique"
+        class="rounded-xl shadow-lg max-w-full"
+      />
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- SLIDE : ASPECT TECHNIQUE – CONFIDENTIALITÉ -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Cryptosystème asymétrique – Confidentialité
+  </h2>
+
+  <ul class="list-disc pl-6 space-y-4 text-xl">
+    <li>
+      L’objectif est de garantir le <b>secret de l’information</b>
+      transmise ou stockée.
+    </li>
+
+    <li>
+      Chaque utilisateur possède une <b>paire de clés</b> :
+      <br />
+      <b>Kp</b> (clé publique) et <b>Kpr</b> (clé privée)
+    </li>
+
+    <li>
+      L’émetteur <b>A</b> chiffre le message avec la <b>clé publique de B</b>
+    </li>
+
+    <li>
+      Le récepteur <b>B</b> déchiffre le message avec sa <b>clé privée</b>
+    </li>
+  </ul>
+
+  <p class="text-xl mt-4">
+     <b>C = E<sub>Kp<sup>B</sup></sub>(M)</b>  
+    <br />
+     <b>M = D<sub>Kpr<sup>B</sup></sub>(C)</b>
+  </p>
+</div>
+
+
+
+<!-- SLIDE : SCHÉMA CONFIDENTIALITÉ ASYMÉTRIQUE -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Schéma de la confidentialité (clé asymétrique)
+  </h2>
+
+  <div class="flex justify-center">
+    <img
+      src="asymetrique-confidentialite.png"
+      alt="Schéma de confidentialité asymétrique"
+      class="rounded-xl shadow-lg max-w-4xl"
+    />
+  </div>
+
+  <p class="text-xl text-center mt-6">
+     Seul le détenteur de la <b>clé privée</b> peut lire le message
+  </p>
+</div>
+
+<!-- SLIDE : AUTHENTIFICATION & CONFIDENTIALITÉ -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Authentification et confidentialité
+  </h2>
+
+  <div class="grid grid-cols-2 gap-10 items-center">
+
+    <!-- TEXTE -->
+    <div>
+      <ul class="list-disc pl-6 space-y-4 text-xl">
+        <li>
+          Le message est d’abord chiffré avec la
+          <b>clé privée de l’émetteur</b>
+          ➜ assure <b>l’authenticité</b>
+        </li>
+
+        <li>
+          Le message obtenu est ensuite chiffré avec la
+          <b>clé publique du récepteur</b>
+          ➜ assure la <b>confidentialité</b>
+        </li>
+
+        <li>
+          Le récepteur déchiffre avec sa <b>clé privée</b>
+          puis vérifie l’identité de l’émetteur
+        </li>
+      </ul>
+
+      <p class="text-xl mt-6">
+         Ce mécanisme est à la base de la
+        <b>signature numérique</b>
+      </p>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="flex justify-center">
+      <img
+        src="authentification-confidentialite.png"
+        alt="Schéma authentification et confidentialité en cryptosystème asymétrique"
+        class="rounded-xl shadow-lg max-w-full"
+      />
+    </div>
+
+  </div>
+</div>
+
+
+<!-- SLIDE : AVANTAGES & INCONVÉNIENTS DES CRYPTOSYSTÈMES ASYMÉTRIQUES -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-8">
+    Cryptosystèmes à clé asymétrique
+  </h2>
+
+  <div class="grid grid-cols-2 gap-10 text-xl">
+
+    <!-- AVANTAGES -->
+    <div>
+      <h3 class="text-2xl font-semibold mb-4 text-green-600">
+        +++ Avantages
+      </h3>
+
+      <ul class="space-y-4">
+        <li class="flex gap-4">
+          <i class="fa-solid fa-unlock-keyhole text-green-600 text-2xl"></i>
+          <span>
+            Pas besoin de canal sécurisé pour échanger les clés
+          </span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-file-signature text-blue-600 text-2xl"></i>
+          <span>
+            Authentification grâce à la <b>signature numérique</b>
+          </span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-users text-purple-600 text-2xl"></i>
+          <span>
+            Nombre de clés croît linéairement avec le nombre d’utilisateurs
+          </span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-key text-indigo-600 text-2xl"></i>
+          <span>
+            <b>N utilisateurs → N paires de clés</b>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- INCONVÉNIENTS -->
+    <div>
+      <h3 class="text-2xl font-semibold mb-4 text-red-600">
+        --- Inconvénients
+      </h3>
+
+      <ul class="space-y-4">
+        <li class="flex gap-4">
+          <i class="fa-solid fa-hourglass-half text-red-600 text-2xl"></i>
+          <span>
+            Temps de calcul mathématique élevé
+          </span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-gauge-low text-red-600 text-2xl"></i>
+          <span>
+            Plus lent que le chiffrement symétrique
+          </span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-certificate text-red-600 text-2xl"></i>
+          <span>
+            Problème de certification des clés publiques
+          </span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-ruler-horizontal text-red-600 text-2xl"></i>
+          <span>
+            Clés longues (1024 à 4096 bits)
+          </span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- SLIDE : OUTILS & EXEMPLES ASYMÉTRIQUES -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-8">
+    Outils et exemples des cryptosystèmes asymétriques
+  </h2>
+
+  <div class="grid grid-cols-2 gap-10 text-xl">
+
+    <!-- OUTILS -->
+    <div>
+      <h3 class="text-2xl font-semibold mb-4 text-indigo-600">
+        Outils utilisés
+      </h3>
+
+      <ul class="space-y-4">
+        <li class="flex gap-4">
+          <i class="fa-solid fa-infinity text-indigo-600 text-2xl"></i>
+          <span>Théorie des grands nombres premiers</span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-calculator text-indigo-600 text-2xl"></i>
+          <span>Exponentiation modulaire</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- EXEMPLES -->
+    <div>
+      <h3 class="text-2xl font-semibold mb-4 text-green-600">
+        Exemples de réalisation
+      </h3>
+
+      <ul class="space-y-4">
+        <li class="flex gap-4">
+          <i class="fa-solid fa-lock text-green-600 text-2xl"></i>
+          <span><b>RSA</b></span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-right-left text-green-600 text-2xl"></i>
+          <span><b>Diffie–Hellman</b></span>
+        </li>
+
+        <li class="flex gap-4">
+          <i class="fa-solid fa-bolt text-green-600 text-2xl"></i>
+          <span><b>El Gamal</b></span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+<!-- SLIDE : CRYPTOSYSTÈME HYBRIDE -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Cryptosystème hybride
+  </h2>
+
+  <div class="grid grid-cols-2 gap-10 items-center">
+
+    <!-- TEXTE -->
+    <div>
+      <p class="text-xl mb-4">
+        Un <b>cryptosystème hybride</b> consiste à utiliser un
+        <b>cryptosystème asymétrique</b> pour échanger
+        <b>la clé d’un cryptosystème symétrique</b>.
+      </p>
+
+      <p class="text-xl mb-4">
+        Une fois la clé de session échangée de manière sécurisée,
+        les données sont chiffrées avec un algorithme
+        <b>symétrique</b>, plus rapide.
+      </p>
+
+      <p class="text-xl">
+         Ce système combine :
+      </p>
+
+      <ul class="list-disc pl-6 space-y-2 text-xl mt-2">
+        <li>la <b>sécurité</b> de l’asymétrique</li>
+        <li>la <b>rapidité</b> du symétrique</li>
+      </ul>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="flex justify-center">
+      <img
+        src="cryptosysteme-hybride.png"
+        alt="Schéma du cryptosystème hybride"
+        class="rounded-xl shadow-lg max-w-full"
+      />
+    </div>
+
+  </div>
+
+  <p class="text-lg text-gray-600 mt-6 text-center">
+     Exemple réel : <b>HTTPS, TLS, SSL</b>
+  </p>
+</div>
+
+
+<!-- SLIDE : SECTION SYMÉTRIQUE -->
+<div class="slide bg-gradient-to-r from-indigo-700 to-indigo-500 text-white text-center">
+  <h2 class="text-5xl font-extrabold mb-6">
+    Aspects techniques de la cryptographie symétrique
+  </h2>
+  <p class="text-2xl">
+    Cryptographie à clé secrète
+  </p>
+</div>
+<!-- SLIDE : REPÈRES HISTORIQUES (VERSION DÉTAILLÉE) -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Cryptologie – Repères historiques
+  </h2>
+
+  <ul class="space-y-4 text-xl">
+    <li>
+      <b>Antiquité – XIXᵉ siècle</b> :
+      Chiffres de <b>César</b> (substitution mono-alphabétique) et
+      <b>Vigenère</b> (substitution poly-alphabétique).
+    </li>
+
+    <li>
+      Premières techniques basées sur la
+      <b>substitution</b> (remplacement des lettres)
+      et la <b>transposition</b> (réarrangement des lettres).
+    </li>
+
+    <li>
+      <b>1883</b> : <b>Auguste Kerckhoffs</b> —
+      principes fondamentaux de la cryptographie moderne :
+      <i>la sécurité dépend uniquement de la clé</i>.
+    </li>
+
+    <li>
+      <b>1926</b> : <b>Vernam</b> —
+      chiffrement à <b>masque jetable</b>
+      (<i>One-Time Pad – OTP</i>),
+      offrant une sécurité théoriquement parfaite.
+    </li>
+
+    <li>
+      <b>1939 – 1944</b> :
+      Machine <b>Enigma</b> et travaux de
+      <b>Bletchley Park</b> durant la Seconde Guerre mondiale.
+    </li>
+
+    <li>
+      <b>1949</b> : <b>Claude Shannon</b> —
+      fondation mathématique de la cryptographie moderne,
+      notion de <b>sécurité inconditionnelle</b>.
+    </li>
+
+    <li>
+      <b>1973 – 1977</b> :
+      standardisation du <b>DES</b>
+      (<i>Data Encryption Standard</i>),
+      premier algorithme symétrique standardisé.
+    </li>
+
+    <li>
+      <b>1997 – 2000</b> :
+      standardisation du <b>AES</b>
+      (<i>Advanced Encryption Standard</i>),
+      algorithme symétrique moderne largement utilisé.
+    </li>
+  </ul>
+</div>
+
+
+
+<!-- SLIDE : CARRÉ DE POLYBE -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Outil historique : le carré de Polybe
+  </h2>
+
+  <div class="grid grid-cols-2 gap-10 items-center">
+
+    <!-- TEXTE -->
+    <div>
+      <p class="text-xl mb-4">
+        Le <b>carré de Polybe</b> est un outil de chiffrement
+        <b>par substitution</b> utilisé en cryptographie symétrique classique.
+      </p>
+
+      <p class="text-xl mb-4">
+        Il remplace chaque lettre par une
+        <b>paire de chiffres</b> correspondant à sa
+        position (ligne, colonne) dans un tableau.
+      </p>
+
+      <p class="text-xl mb-4">
+        👉 Le même tableau est utilisé pour le
+        <b>chiffrement et le déchiffrement</b>.
+      </p>
+
+      <p class="text-lg text-gray-600">
+        📌 Outil historique – non sécurisé selon les standards modernes
+      </p>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="flex justify-center">
+      <img
+        src="carre-polybe.png"
+        alt="Carré de Polybe"
+        class="rounded-xl shadow-lg max-w-full"
+      />
+    </div>
+
+  </div>
+</div>
+
+
+<!-- SLIDE : BASES MATHÉMATIQUES – ARITHMÉTIQUE MODULAIRE -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Bases mathématiques : arithmétique modulaire
+  </h2>
+
+  <p class="text-xl mb-4">
+    L’<b>arithmétique modulaire</b> est une branche des mathématiques
+    utilisée pour travailler sur les <b>restes des divisions</b>.
+    Elle est au cœur des algorithmes cryptographiques.
+  </p>
+
+  <ul class="space-y-4 text-xl mb-6">
+    <li>
+      <b>a mod n</b> : reste de la division de <b>a</b> par <b>n</b>
+      <br />
+      👉 Exemple : <b>17 mod 5 = 2</b>
+    </li>
+
+    <li>
+      <b>Congruence</b> :
+      <b>a ≡ b (mod n)</b> signifie que <b>a</b> et <b>b</b>
+      ont le même reste lorsqu’ils sont divisés par <b>n</b>.
+    </li>
+  </ul>
+
+  <h3 class="text-2xl font-semibold mb-2">
+    Propriétés fondamentales
+  </h3>
+
+  <pre class="text-lg mb-6">
+(a + b) mod n = [(a mod n) + (b mod n)] mod n
+(a × b) mod n = [(a mod n) × (b mod n)] mod n
+(a − b) mod n = [(a mod n) − (b mod n)] mod n
+  </pre>
+
+  <h3 class="text-2xl font-semibold mb-2">
+    Inverse modulaire
+  </h3>
+
+  <p class="text-xl mb-2">
+    L’<b>inverse modulaire</b> de <b>a</b> modulo <b>n</b> est un nombre
+    <b>x</b> tel que :
+  </p>
+
+  <pre class="text-xl text-center mb-4">
+(a × x) mod n = 1
+  </pre>
+
+  <p class="text-xl">
+    👉 Exemple : l’inverse de <b>3 mod 7</b> est <b>5</b>,
+    car <b>(3 × 5) mod 7 = 1</b>.
+  </p>
+
+  <p class="text-lg text-gray-600 mt-4">
+    📌 Ces notions sont essentielles pour les cryptosystèmes
+    symétriques et asymétriques.
+  </p>
+</div>
+
+
+<!-- SLIDE : CHIFFREMENT PAR SUBSTITUTION -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Chiffrement par substitution
+  </h2>
+
+  <p class="text-xl mb-4">
+    Le <b>chiffrement par substitution</b> est une méthode de cryptographie
+    symétrique dans laquelle chaque caractère du message clair est
+    <b>remplacé par un autre symbole</b>.
+  </p>
+
+  <p class="text-xl mb-4">
+    Selon la manière dont les remplacements sont faits,
+    on distingue plusieurs types de substitutions.
+  </p>
+
+  <ul class="list-disc pl-6 space-y-3 text-xl">
+    <li>Substitution simple (mono-alphabétique)</li>
+    <li>Substitution homophonique</li>
+    <li>Substitution polygrammique</li>
+    <li>Substitution polyalphabétique</li>
+  </ul>
+</div>
+
+
+<!-- SLIDE : SUBSTITUTION SIMPLE -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Substitution simple (mono-alphabétique)
+  </h2>
+
+  <p class="text-xl mb-4">
+    Dans une <b>substitution simple</b>, chaque lettre du message clair
+    est remplacée par <b>une seule lettre fixe</b>.
+  </p>
+
+  <p class="text-xl mb-4">
+    👉 La correspondance reste identique pour tout le message.
+  </p>
+
+  <h3 class="text-2xl font-semibold mb-2">Exemple : chiffrement de César</h3>
+
+  <p class="text-xl mb-2">
+    Décalage de <b>3 positions</b> dans l’alphabet.
+  </p>
+
+  <pre class="text-lg">
+Chiffrement : C = (P + 3) mod 26
+Déchiffrement : P = (C − 3) mod 26
+  </pre>
+
+  <p class="text-xl mt-4">
+    Exemple : <b>BONJOUR → ERQMRXU</b>
+  </p>
+
+  <p class="text-lg text-red-600 mt-4">
+     Faible sécurité : la fréquence des lettres est conservée.
+  </p>
+</div>
+
+
+<!-- SLIDE : SUBSTITUTION HOMOPHONIQUE -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Substitution homophonique
+  </h2>
+
+  <p class="text-xl mb-4">
+    Dans une <b>substitution homophonique</b>, une même lettre du message clair
+    peut être remplacée par <b>plusieurs symboles différents</b>.
+  </p>
+
+  <p class="text-xl mb-4">
+    👉 Le choix du symbole peut être aléatoire.
+  </p>
+
+  <h3 class="text-2xl font-semibold mb-2">Exemple</h3>
+
+  <pre class="text-lg">
+E → {03, 18, 44}
+O → {07, 31}
+A → {12}
+  </pre>
+
+  <p class="text-xl mt-2">
+    Message clair : <b>ECOLE</b>
+  </p>
+
+  <p class="text-xl">
+    Message chiffré possible :
+    <b>18 09 31 22 44</b>
+  </p>
+
+  <p class="text-lg text-green-600 mt-4">
+     Cache mieux la fréquence des lettres
+  </p>
+</div>
+
+
+<!-- SLIDE : SUBSTITUTION POLYGRAMMIQUE -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Substitution polygrammique
+  </h2>
+
+  <p class="text-xl mb-4">
+    Dans une <b>substitution polygrammique</b>, on chiffre
+    <b>des groupes de lettres</b> (et non une seule lettre).
+  </p>
+
+  <p class="text-xl mb-4">
+    Ces groupes peuvent être des <b>digrammes</b> (2 lettres)
+    ou des <b>trigrammes</b> (3 lettres).
+  </p>
+
+  <h3 class="text-2xl font-semibold mb-2">Exemple</h3>
+
+  <pre class="text-lg">
+BO → XQ
+NJ → LM
+OU → RT
+  </pre>
+
+  <p class="text-xl mt-2">
+    Message clair : <b>BONJOUR</b>
+  </p>
+
+  <p class="text-xl">
+    Message chiffré : <b>XQ LM RT Z</b>
+  </p>
+
+  <p class="text-lg text-green-600 mt-4">
+     Plus résistant que la substitution simple
+  </p>
+</div>
+
+
+<!-- SLIDE : SUBSTITUTION POLYALPHABÉTIQUE -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Substitution polyalphabétique
+  </h2>
+
+  <p class="text-xl mb-4">
+    Le <b>chiffrement par substitution polyalphabétique</b> est une méthode
+    de cryptographie symétrique qui utilise <b>plusieurs alphabets</b>
+    pour chiffrer un message.
+  </p>
+
+  <p class="text-xl mb-4">
+    Contrairement à la substitution monoalphabétique, une même lettre
+    du message clair peut être chiffrée par <b>des lettres différentes</b>.
+  </p>
+
+  <h3 class="text-2xl font-semibold mb-2">
+    Exemple : Chiffrement de Vigenère
+  </h3>
+
+  <ul class="list-disc pl-6 space-y-3 text-xl">
+    <li>Utilise une <b>clé composée de plusieurs lettres</b></li>
+    <li>La clé est répétée pour couvrir tout le message</li>
+    <li>Formule de chiffrement :
+      <b>C<sub>i</sub> = (P<sub>i</sub> + K<sub>i</sub>) mod 26</b>
+    </li>
+    <li>Formule de déchiffrement :
+      <b>P<sub>i</sub> = (C<sub>i</sub> − K<sub>i</sub>) mod 26</b>
+    </li>
+  </ul>
+
+  <p class="text-lg text-gray-600 mt-4">
+    📌 Avantage : meilleure résistance à l’analyse fréquentielle
+  </p>
+</div>
+
+
+<!-- SLIDE : EXEMPLE COMPLET – CHIFFREMENT & DÉCHIFFREMENT DE VIGENÈRE -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Exemple complet : Chiffrement de Vigenère
+  </h2>
+
+  <p class="text-xl mb-4">
+    On applique un <b>chiffrement par substitution polyalphabétique</b>
+    à l’aide de l’algorithme de <b>Vigenère</b>.
+  </p>
+
+  <ul class="space-y-2 text-xl mb-6">
+    <li><b>Message clair (M)</b> : RENAISSANCE</li>
+    <li><b>Clé (K)</b> : KEY (répétée sur toute la longueur du message)</li>
+    <li><b>Alphabet</b> : A = 0, B = 1, …, Z = 25</li>
+  </ul>
+
+  <h3 class="text-2xl font-semibold mb-2 text-indigo-600">
+    🔐 Chiffrement
+  </h3>
+
+  <p class="text-xl mb-4">
+    La formule utilisée est :
+    <b>C<sub>i</sub> = (P<sub>i</sub> + K<sub>i</sub>) mod 26</b>
+  </p>
+
+  <div class="flex justify-center mb-8">
+    <img
+      src="vigenere-chiffrement.png"
+      alt="Tableau de chiffrement Vigenère"
+      class="rounded-xl shadow-lg max-w-full"
+    />
+  </div>
+
+  <p class="text-xl font-semibold mb-6">
+    Résultat du chiffrement :
+    <span class="text-indigo-600">BILKMQCELMI</span>
+  </p>
+
+  <h3 class="text-2xl font-semibold mb-2 text-green-600">
+    🔓 Déchiffrement
+  </h3>
+
+  <p class="text-xl mb-4">
+    Pour retrouver le message clair, on applique l’opération inverse :
+    <b>P<sub>i</sub> = (C<sub>i</sub> − K<sub>i</sub>) mod 26</b>
+  </p>
+
+  <div class="flex justify-center mb-6">
+    <img
+      src="vigenere-dechiffrement.png"
+      alt="Tableau de déchiffrement Vigenère"
+      class="rounded-xl shadow-lg max-w-full"
+    />
+  </div>
+
+  <p class="text-xl font-semibold">
+    Message clair retrouvé :
+    <span class="text-green-600">RENAISSANCE</span>
+  </p>
+
+  <p class="text-lg text-gray-600 mt-4">
+    📌 Le chiffrement de Vigenère améliore la sécurité par rapport à César,
+    mais reste vulnérable à l’analyse statistique si la clé est courte.
+  </p>
+</div>
+
+<!-- SLIDE : CHIFFREMENT PAR TRANSPOSITION -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Chiffrement par transposition
+  </h2>
+
+  <p class="text-xl mb-4">
+    Le <b>chiffrement par transposition</b> consiste à
+    <b>réarranger les lettres</b> du message en clair
+    sans modifier les caractères eux-mêmes.
+  </p>
+
+  <ul class="list-disc pl-6 space-y-3 text-xl mb-6">
+    <li>Les lettres restent identiques</li>
+    <li>Seul l’ordre des caractères est modifié</li>
+    <li>La clé définit la taille et l’ordre de lecture</li>
+  </ul>
+
+  <h3 class="text-2xl font-semibold mb-2">
+    Exemple : transposition par colonnes
+  </h3>
+
+  <p class="text-xl">
+    Message clair : <b>INFORMATIQUES</b><br />
+    Clé : <b>4 × 4</b><br />
+    Message chiffré :
+    <b>IRISNMQXFAUXOTEX</b>
+  </p>
+
+  <p class="text-lg text-gray-600 mt-4">
+    📌 Technique simple, souvent combinée avec la substitution
+  </p>
+</div>
+
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Cryptographie symétrique moderne
+  </h2>
+
+  <p class="text-xl mb-4">
+    La cryptographie symétrique moderne reprend les principes de la cryptographie
+    classique (<b>substitution</b> et <b>transposition</b>), mais elle travaille
+    sur des <b>bits</b> (0 et 1) au lieu des caractères.
+  </p>
+
+  <p class="text-xl mb-6">
+    Les algorithmes modernes utilisent donc la <b>base 2</b> et des opérations
+    logiques pour chiffrer les données.
+  </p>
+
+  <h3 class="text-2xl font-semibold mb-4">
+    Modes de chiffrement symétrique
+  </h3>
+
+  <ul class="list-disc pl-6 space-y-4 text-xl">
+    <li>
+      <b>Chiffrement par blocs</b> :
+      le message est découpé en blocs de taille fixe
+      (exemple : <b>AES</b>).
+    </li>
+
+    <li>
+      <b>Chiffrement en continu</b> :
+      le message est chiffré progressivement, bit par bit
+      ou octet par octet.
+    </li>
+  </ul>
+</div>
+
+
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Opération XOR (OU exclusif)
+  </h2>
+
+  <p class="text-xl mb-4">
+    L’opération <b>XOR</b> est une opération logique utilisée en cryptographie
+    moderne pour mélanger un message avec une clé.
+  </p>
+
+  <p class="text-xl mb-4">
+    👉 Règle très simple :
+  </p>
+
+  <ul class="list-disc pl-6 space-y-2 text-xl mb-6">
+    <li>Même bits (0 ⊕ 0 ou 1 ⊕ 1) → <b>0</b></li>
+    <li>Bits différents (0 ⊕ 1 ou 1 ⊕ 0) → <b>1</b></li>
+  </ul>
+
+  <pre class="text-xl text-center mb-6">
+Chiffrement : C = M ⊕ K
+Déchiffrement : M = C ⊕ K
+  </pre>
+
+  <div class="flex justify-center mb-6">
+    <img
+      src="xor-table.png"
+      alt="Table de vérité XOR"
+      class="rounded-xl shadow-lg max-w-md"
+    />
+  </div>
+
+  <p class="text-xl text-center">
+    ✔ Appliquer <b>XOR deux fois avec la même clé</b>
+    permet de retrouver le message initial.
+  </p>
+</div>
+
+
+<!-- SLIDE : MODE ECB -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Mode de chiffrement ECB (Electronic Code Book)
+  </h2>
+
+  <p class="text-xl mb-4">
+    Le mode <b>ECB</b> chiffre chaque bloc du message
+    <b>indépendamment</b> des autres blocs, en utilisant
+    la même clé secrète.
+  </p>
+
+  <h3 class="text-2xl font-semibold mb-2">Formules</h3>
+
+  <pre class="text-xl text-center mb-6">
+Chiffrement   : Ci = E<sub>K</sub>(Mi)
+Déchiffrement : Mi = D<sub>K</sub>(Ci)
+  </pre>
+
+  <h3 class="text-2xl font-semibold mb-2">Exemple</h3>
+
+  <pre class="text-lg">
+Message clair M : [ M1 | M2 | M1 ]
+Clé K           : même clé pour tous les blocs
+
+Bloc chiffré :
+C1 = E(K, M1)
+C2 = E(K, M2)
+C1 = E(K, M1)   ← même bloc → même résultat
+  </pre>
+
+  <p class="text-xl text-red-600 mt-4">
+    ❌ Inconvénient majeur : les blocs identiques produisent
+    des blocs chiffrés identiques → fuite d’information.
+  </p>
+</div>
+
+
+
+<!-- SLIDE : MODE CBC -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Mode de chiffrement CBC (Cipher Block Chaining)
+  </h2>
+
+  <p class="text-xl mb-4">
+    Le mode <b>CBC</b> introduit un <b>chaînage</b> entre les blocs :
+    chaque bloc dépend du bloc précédent.
+  </p>
+
+  <p class="text-xl mb-4">
+    Un <b>vecteur d’initialisation (VI)</b> est utilisé pour le
+    premier bloc.
+  </p>
+
+  <h3 class="text-2xl font-semibold mb-2">Formules</h3>
+
+  <pre class="text-xl text-center mb-6">
+C1 = E<sub>K</sub>(M1 ⊕ VI)
+Ci = E<sub>K</sub>(Mi ⊕ Ci-1)
+
+Déchiffrement :
+M1 = D<sub>K</sub>(C1) ⊕ VI
+Mi = D<sub>K</sub>(Ci) ⊕ Ci-1
+  </pre>
+
+  <h3 class="text-2xl font-semibold mb-2">Exemple simple</h3>
+
+  <pre class="text-lg">
+Message clair : [ M1 | M2 | M3 ]
+VI            : aléatoire
+
+C1 = E(K, M1 ⊕ VI)
+C2 = E(K, M2 ⊕ C1)
+C3 = E(K, M3 ⊕ C2)
+  </pre>
+
+  <p class="text-xl text-green-600 mt-4">
+    ✅ Avantage : même si deux blocs Mi sont identiques,
+    leurs blocs chiffrés seront différents.
+  </p>
+</div>
+
+
+
+<!-- ===================== -->
+<!-- SLIDE : DES -->
+<!-- ===================== -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+   Mode de chiffrement DES (Data Encryption Standard)  
+  </h2>
+
+  <p class="text-xl mb-4">
+    <b>DES</b> est un algorithme de <b>chiffrement symétrique par blocs</b>.
+    Il utilise la <b>même clé</b> pour le chiffrement et le déchiffrement.
+  </p>
+
+  <ul class="list-disc pl-6 space-y-3 text-xl">
+    <li>Bloc de taille <b>64 bits</b></li>
+    <li>Clé de <b>56 bits</b> (clé totale 64 bits)</li>
+    <li>Basé sur un <b>réseau de Feistel</b></li>
+    <li>16 rondes de permutation et substitution</li>
+  </ul>
+
+  <pre class="text-xl text-center mt-6">
+Chiffrement   : C = E<sub>K</sub>(M)
+Déchiffrement : M = D<sub>K</sub>(C)
+  </pre>
+
+  <p class="text-lg text-gray-600 mt-4">
+    📌 Aujourd’hui, DES est considéré comme <b>non sécurisé</b> (clé trop courte).
+  </p>
+</div>
+
+<!-- ===================== -->
+<!-- SLIDE : 2DES -->
+<!-- ===================== -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    2DES – Double DES
+  </h2>
+
+  <p class="text-xl mb-4">
+    <b>2DES</b> améliore DES en appliquant le chiffrement
+    <b>deux fois</b> avec <b>deux clés différentes</b>.
+  </p>
+
+  <ul class="list-disc pl-6 space-y-3 text-xl">
+    <li>Deux clés : <b>K₁</b> et <b>K₂</b></li>
+    <li>Taille totale de clé : <b>112 bits</b></li>
+    <li>Bloc de <b>64 bits</b></li>
+  </ul>
+
+  <pre class="text-xl text-center mt-6">
+Chiffrement   : C = E<sub>K₂</sub>(E<sub>K₁</sub>(M))
+Déchiffrement : M = D<sub>K₁</sub>(D<sub>K₂</sub>(C))
+  </pre>
+
+  <p class="text-lg text-gray-600 mt-4">
+    ⚠️ Malgré une clé plus longue, 2DES reste vulnérable
+    à certaines attaques (meet-in-the-middle).
+  </p>
+</div>
+
+<!-- ===================== -->
+<!-- SLIDE : 3DES -->
+<!-- ===================== -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    3DES – Triple DES
+  </h2>
+
+  <p class="text-xl mb-4">
+    <b>3DES</b> applique l’algorithme DES <b>trois fois</b>
+    afin d’augmenter significativement la sécurité.
+  </p>
+
+  <ul class="list-disc pl-6 space-y-3 text-xl">
+    <li>Bloc de <b>64 bits</b></li>
+  </ul>
+
+  <pre class="text-xl text-center mt-6">
+Chiffrement :
+C = E<sub>K₃</sub>(D<sub>K₂</sub>(E<sub>K₁</sub>(M)))
+  </pre>
+
+  <h3 class="text-2xl font-semibold mt-6 mb-2">
+    Cas possibles
+  </h3>
+
+  <ul class="list-disc pl-6 space-y-2 text-xl">
+    <li><b>3 clés différentes</b> → sécurité maximale (168 bits)</li>
+    <li><b>2 clés</b> (K₁ ≠ K₂, K₃ = K₁) → le plus utilisé</li>
+    <li><b>1 clé</b> → équivalent à DES (non sécurisé)</li>
+  </ul>
+
+  <p class="text-lg text-gray-600 mt-4">
+    📌 3DES est plus sûr que DES mais plus lent que AES.
+  </p>
+</div>
+
+<!-- ===================== -->
+<!-- SLIDE : RÉCAPITULATIF -->
+<!-- ===================== -->
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Comparaison DES / 2DES / 3DES
+  </h2>
+
+  <table class="w-full text-xl border border-gray-300 text-center">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="border p-3">Algorithme</th>
+        <th class="border p-3">Clés</th>
+        <th class="border p-3">Sécurité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="border p-3">DES</td>
+        <td class="border p-3">1 clé (56 bits)</td>
+        <td class="border p-3 text-red-600">Faible</td>
+      </tr>
+      <tr>
+        <td class="border p-3">2DES</td>
+        <td class="border p-3">2 clés (112 bits)</td>
+        <td class="border p-3 text-orange-600">Moyenne</td>
+      </tr>
+      <tr>
+        <td class="border p-3">3DES</td>
+        <td class="border p-3">2 ou 3 clés</td>
+        <td class="border p-3 text-green-600">Bonne</td>
+      </tr>
+    </tbody>
+  </table>
+
+ 
+</div>
+
+
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Algorithmes symétriques modernes – Essentiel
+  </h2>
+
+  <table class="w-full text-xl border border-gray-300 text-center">
+    <thead class="bg-gray-100">
+      <tr>
+        <th class="border p-3">Algorithme</th>
+        <th class="border p-3">Taille du bloc</th>
+        <th class="border p-3">Taille de la clé</th>
+        <th class="border p-3">Usage actuel</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="border p-3 font-semibold">DES</td>
+        <td class="border p-3">64 bits</td>
+        <td class="border p-3">56 bits</td>
+        <td class="border p-3 text-red-600">Obsolète</td>
+      </tr>
+      <tr>
+        <td class="border p-3 font-semibold">2DES</td>
+        <td class="border p-3">64 bits</td>
+        <td class="border p-3">112 bits</td>
+        <td class="border p-3 text-orange-600">Peu utilisé</td>
+      </tr>
+      <tr>
+        <td class="border p-3 font-semibold">3DES</td>
+        <td class="border p-3">64 bits</td>
+        <td class="border p-3">112 / 168 bits</td>
+        <td class="border p-3 text-orange-600">En fin de vie</td>
+      </tr>
+      <tr>
+        <td class="border p-3 font-semibold">IDEA</td>
+        <td class="border p-3">64 bits</td>
+        <td class="border p-3">128 bits</td>
+        <td class="border p-3">Usage ponctuel (PGP)</td>
+      </tr>
+      <tr>
+        <td class="border p-3 font-semibold">Blowfish</td>
+        <td class="border p-3">64 bits</td>
+        <td class="border p-3">32 à 448 bits</td>
+        <td class="border p-3">Limité</td>
+      </tr>
+      <tr>
+        <td class="border p-3 font-semibold text-green-600">AES</td>
+        <td class="border p-3">128 bits</td>
+        <td class="border p-3">128 / 192 / 256 bits</td>
+        <td class="border p-3 text-green-600">Standard actuel</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="text-lg text-gray-600 mt-6 text-center">
+    📌 Aujourd’hui, <b>AES</b> est l’algorithme symétrique recommandé
+    pour les systèmes modernes.
+  </p>
+</div>
+
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Limites de la cryptographie symétrique
+  </h2>
+
+  <p class="text-xl mb-4">
+    Malgré ses bonnes performances, la cryptographie symétrique
+    présente un problème majeur lié à la <b>gestion des clés</b>.
+  </p>
+
+  <ul class="list-disc pl-6 space-y-4 text-xl">
+    <li>
+      L’expéditeur et le destinataire doivent <b>partager la même clé secrète</b>.
+    </li>
+    <li>
+      La clé doit être transmise par un <b>canal sécurisé</b>.
+    </li>
+    <li>
+      Si la clé est interceptée, <b>toute la communication est compromise</b>.
+    </li>
+  </ul>
+
+  <p class="text-xl mt-4 text-red-600">
+    ❌ Problème critique dans les réseaux ouverts (Internet).
+  </p>
+</div>
+
+
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Problème de distribution de clé
+  </h2>
+
+  <p class="text-xl mb-4">
+    Dans un système symétrique, le nombre de clés nécessaires
+    augmente rapidement avec le nombre d’utilisateurs.
+  </p>
+
+  <p class="text-xl mb-4">
+    Pour <b>n utilisateurs</b>, il faut :
+  </p>
+
+  <pre class="text-xl text-center mb-6">
+n(n − 1) / 2 clés secrètes
+  </pre>
+
+  <p class="text-xl">
+    👉 Cela rend la gestion des clés
+    <b>complexe et difficile à grande échelle</b>.
+  </p>
+</div>
+
+
+<!-- SLIDE : SECTION ASYMÉTRIQUE -->
+<div class="slide bg-gradient-to-r from-emerald-700 to-teal-500 text-white text-center">
+  <h2 class="text-5xl font-extrabold mb-6">
+    Aspects techniques de la cryptographie asymétrique
+  </h2>
+
+  <p class="text-2xl">
+    Cryptographie à clé publique
+  </p>
+</div>
+
+
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Cryptographie asymétrique (à clé publique)
+  </h2>
+
+  <p class="text-xl mb-4">
+    La <b>cryptographie asymétrique</b> a été introduite en <b>1976</b>
+    par <b>Diffie et Hellman</b> pour résoudre le problème
+    de <b>distribution des clés</b>.
+  </p>
+
+  <p class="text-xl mb-4">
+    Contrairement à la cryptographie symétrique,
+    elle utilise <b>deux clés différentes</b>.
+  </p>
+
+  <ul class="list-disc pl-6 space-y-3 text-xl">
+    <li>
+      <b>Clé publique (Kp)</b> : utilisée pour le chiffrement,
+      elle peut être partagée
+    </li>
+    <li>
+      <b>Clé privée (Kpr)</b> : utilisée pour le déchiffrement,
+      elle doit rester secrète
+    </li>
+  </ul>
+
+  <p class="text-xl mt-4 text-green-600">
+    ✔ Avantage clé : aucune clé secrète à transmettre
+  </p>
+</div>
+
+
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Algorithme RSA – Idée générale
+  </h2>
+
+  <p class="text-xl mb-4">
+    <b>RSA</b> est l’algorithme asymétrique le plus connu,
+    développé en <b>1977</b> par Rivest, Shamir et Adleman.
+  </p>
+
+  <p class="text-xl mb-4">
+    Sa sécurité repose sur la difficulté de
+    <b>factoriser de grands nombres premiers</b>.
+  </p>
+
+  <ul class="list-disc pl-6 space-y-3 text-xl">
+    <li>Utilise de très grands entiers (1024 à 4096 bits)</li>
+    <li>Très sécurisé mais plus lent que AES</li>
+    <li>Utilisé pour échanger des clés et signer des messages</li>
+  </ul>
+</div>
+
+
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Génération des clés RSA
+  </h2>
+
+  <ol class="list-decimal pl-6 space-y-3 text-xl">
+    <li>Choisir deux nombres premiers <b>p</b> et <b>q</b></li>
+    <li>Calculer <b>n = p × q</b></li>
+    <li>Calculer <b>φ(n) = (p−1)(q−1)</b></li>
+    <li>Choisir <b>e</b> tel que pgcd(e, φ(n)) = 1</li>
+    <li>Calculer <b>d</b> tel que : e × d ≡ 1 (mod φ(n))</li>
+  </ol>
+
+  <pre class="text-xl text-center mt-6">
+Clé publique  : (e, n)
+Clé privée   : (d, n)
+  </pre>
+</div>
+
+
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Chiffrement et déchiffrement RSA
+  </h2>
+
+  <p class="text-xl mb-4">
+    Pour envoyer un message <b>M</b> :
+  </p>
+
+  <pre class="text-xl text-center mb-6">
+C = M<sup>e</sup> mod n
+  </pre>
+
+  <p class="text-xl mb-4">
+    Pour retrouver le message :
+  </p>
+
+  <pre class="text-xl text-center mb-6">
+M = C<sup>d</sup> mod n
+  </pre>
+
+  <p class="text-xl text-green-600">
+    ✔ Le chiffrement utilise la clé publique  
+    ✔ Le déchiffrement utilise la clé privée
+  </p>
+</div>
+
+
+<div class="slide">
+  <h2 class="text-4xl font-bold mb-6">
+    Limites de RSA
+  </h2>
+
+  <ul class="list-disc pl-6 space-y-4 text-xl">
+    <li>Calculs mathématiques très lourds</li>
+    <li>Beaucoup plus lent que le chiffrement symétrique</li>
+    <li>Peu adapté au chiffrement de gros fichiers</li>
+  </ul>
+
+  <p class="text-xl mt-4">
+    👉 En pratique :
+  </p>
+
+  <ul class="list-disc pl-6 space-y-2 text-xl">
+    <li>RSA échange la clé</li>
+    <li>AES chiffre les données</li>
+  </ul>
+</div>
+
+
+
+
+      </div>
+
+      <!-- NAVIGATION -->
+      <div class="bg-gray-50 border-t p-4 flex justify-between items-center">
+        <button id="prevBtn" class="bg-gray-200 px-4 py-2 rounded-lg font-semibold">
+          Précédent
+        </button>
+        <span id="counter"></span>
+        <button id="nextBtn" class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold">
+          Suivant
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+  </body>
+</html>

@@ -1,0 +1,29 @@
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .slide {
+        display: none;
+        min-height: 550px;
+        padding: 4rem;
+      }
+      .slide.active {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      pre {
+        background-color: #f3f4f6;
+        border-radius: 0.5rem;
+        padding: 1rem;
+      }
